@@ -1,0 +1,34 @@
+---
+import '../styles/global.css';
+
+const title = "Automatização de Mensagens do Instagram com Inteligência Artificial";
+const technology = "python";
+const description = "Busca-se um profissional para desenvolver e implementar um sistema de inteligência artificial para automatizar as respostas e o gerenciamento de mensagens diretas no Instagram. O objetivo é otimizar a comunicação com seguidores e clientes, garantindo respostas rápidas e eficientes 24 horas por dia, 7 dias por semana. O sistema deve ser capaz de compreender as intenções das mensagens, fornecer informações relevantes e, se necessário, encaminhar conversas complexas para atendimento humano. Experiência com APIs do Instagram, desenvolvimento de chatbots e processamento de linguagem natural é essencial.Categoria: TI e ProgramaçãoSubcategoria: Inteligência ArtificialTamanho do projeto: Grande";
+---
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main class="container">
+      <span class="badge">{technology} • Astro</span>
+      <h1>{title}</h1>
+      <p class="description">{description}</p>
+      <div class="actions">
+        <button id="demo-btn" type="button">Testar Protótipo</button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </main>
+    <script>
+      document.getElementById('demo-btn')?.addEventListener('click', () => {
+        const status = document.getElementById('status');
+        if (status) {
+          status.textContent = 'Protótipo Astro ativo e pronto para demonstração!';
+        }
+      });
+    </script>
+  </body>
+</html>
