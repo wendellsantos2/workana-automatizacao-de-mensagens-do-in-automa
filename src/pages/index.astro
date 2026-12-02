@@ -1,145 +1,101 @@
+<!-- src/pages/index.astro -->
 ---
-// src/pages/index.astro
 import '../styles/global.css';
+import Icon from 'astro-icon'; // Import Astro Icon for better icon handling
 
-// Dados mocados realistas e em português
+// Dados mocados mais ricos e em português
 const kpis = [
     {
         title: 'Total de Mensagens Processadas',
         value: '12.450',
         description: 'No último mês',
-        color: 'var(--primary-color)'
+        color: 'var(--primary-color)',
+        icon: 'mdi:message-badge-outline',
+        trendValue: '+8%',
+        trendDirection: 'up'
     },
     {
         title: 'Resolvidas pela IA',
         value: '95.5%',
         description: 'Taxa de automação',
-        color: 'var(--status-success)'
+        color: 'var(--status-success)',
+        icon: 'mdi:robot-happy-outline',
+        trendValue: '+0.5%',
+        trendDirection: 'up'
     },
     {
         title: 'Escaladas para Humanos',
         value: '560',
         description: 'Necessitando intervenção',
-        color: 'var(--status-warning)'
+        color: 'var(--status-warning)',
+        icon: 'mdi:account-alert-outline',
+        trendValue: '-10%',
+        trendDirection: 'down'
     },
     {
         title: 'Tempo Médio de Resposta',
         value: '30 seg',
         description: 'Com IA ativa',
-        color: 'var(--status-info)'
+        color: 'var(--status-info)',
+        icon: 'mdi:speedometer',
+        trendValue: '-5 seg',
+        trendDirection: 'down'
     },
     {
         title: 'Score de Sentimento',
         value: '4.7/5',
-        description: 'Avaliação geral',
-        color: 'var(--primary-color)'
+        description: 'Avaliação geral da satisfação',
+        color: 'var(--primary-color)',
+        icon: 'mdi:emoticon-outline',
+        trendValue: '+0.1',
+        trendDirection: 'up'
+    },
+    {
+        title: 'Mensagens por Canal',
+        value: '80% DM / 20% Comentários',
+        description: 'Distribuição recente',
+        color: 'var(--secondary-color)',
+        icon: 'mdi:chart-pie',
+        trendValue: 'Estável',
+        trendDirection: 'neutral'
     }
 ];
 
 const allMessages = [
-    {
-        id: 'msg-001',
-        user: '@marcos_silva',
-        message: 'Olá, gostaria de saber sobre o status do meu pedido #12345. Já faz 5 dias e não tive atualização.',
-        aiResponse: 'Olá Marcos! Seu pedido #12345 está em separação e será enviado em breve. Você receberá um e-mail com o código de rastreio em até 24h. Agradecemos a sua paciência!',
-        status: 'Resolvido pela IA',
-        timestamp: '2023-10-26T10:30:00Z',
-        category: 'Suporte'
-    },
-    {
-        id: 'msg-002',
-        user: '@ana_vaz',
-        message: 'Qual o valor do curso de marketing digital? E quando começa a próxima turma?',
-        aiResponse: 'Olá Ana! O curso de marketing digital custa R$ 1.500,00 e a próxima turma inicia no dia 15 de novembro. Temos condições especiais para matrículas antecipadas! Posso te enviar o link?',
-        status: 'Resolvido pela IA',
-        timestamp: '2023-10-26T11:15:00Z',
-        category: 'Vendas'
-    },
-    {
-        id: 'msg-003',
-        user: '@joao_pereira',
-        message: 'Minha conta foi bloqueada sem motivo aparente. Preciso de ajuda urgente!',
-        aiResponse: 'Lamentamos o ocorrido, João! Para sua segurança, não temos acesso a dados de conta por aqui. Um de nossos especialistas entrará em contato em breve para resolver seu problema. Por favor, aguarde.',
-        status: 'Pendente Atendimento',
-        timestamp: '2023-10-26T12:00:00Z',
-        category: 'Suporte'
-    },
-    {
-        id: 'msg-004',
-        user: '@carolina_souza',
-        message: 'Vocês entregam para o Rio de Janeiro? Quanto tempo leva?',
-        aiResponse: 'Sim, Carolina! Entregamos em todo o Brasil. Para o Rio de Janeiro, o prazo médio de entrega é de 5 a 7 dias úteis, após a confirmação do pagamento. Qualquer dúvida, estamos à disposição!',
-        status: 'Resolvido pela IA',
-        timestamp: '2023-10-26T13:40:00Z',
-        category: 'Geral'
-    },
-    {
-        id: 'msg-005',
-        user: '@pedro_almeida',
-        message: 'Gostaria de agendar uma reunião para discutir uma parceria de longo prazo. É possível?',
-        aiResponse: 'Olá Pedro! Que ótima notícia! Para parcerias, nosso time de negócios precisa de mais detalhes. Encaminhamos sua mensagem e em breve você será contatado para agendamento. Grato!',
-        status: 'Pendente Atendimento',
-        timestamp: '2023-10-26T14:55:00Z',
-        category: 'Marketing'
-    },
-    {
-        id: 'msg-006',
-        user: '@maria_eduarda',
-        message: 'Qual o horário de funcionamento do suporte técnico?',
-        aiResponse: 'Nosso suporte técnico funciona de segunda a sexta, das 9h às 18h. Se precisar de ajuda fora desse horário, por favor, envie sua questão e responderemos o mais breve possível no próximo dia útil.',
-        status: 'Resolvido pela IA',
-        timestamp: '2023-10-25T16:00:00Z',
-        category: 'Suporte'
-    },
-    {
-        id: 'msg-007',
-        user: '@rafael_gomes',
-        message: 'Meu pagamento não foi aprovado, mas o valor foi debitado do meu cartão.',
-        aiResponse: 'Prezado Rafael, pedimos desculpas pelo transtorno. Por favor, envie o comprovante de débito e o ID do pedido para nosso e-mail suporte@exemplo.com. Nossa equipe irá verificar e resolver isso rapidamente.',
-        status: 'Em Análise',
-        timestamp: '2023-10-25T17:20:00Z',
-        category: 'Suporte'
-    },
-    {
-        id: 'msg-008',
-        user: '@julia_santos',
-        message: 'Quais são as novas funcionalidades da última atualização do sistema?',
-        aiResponse: 'Olá Julia! Na nossa última atualização, implementamos X, Y e Z. Você pode conferir todos os detalhes em nosso blog: [link do blog]. Se tiver dúvidas, nos avise!',
-        status: 'Resolvido pela IA',
-        timestamp: '2023-10-25T18:30:00Z',
-        category: 'Geral'
-    },
-    {
-        id: 'msg-009',
-        user: '@lucas_ferreira',
-        message: 'Recebi um e-mail de vocês sobre uma promoção, mas o link não funciona. Podem me ajudar?',
-        aiResponse: 'Lamentamos o inconveniente, Lucas! Poderia nos informar qual e-mail promocional você recebeu? Vamos verificar o link e te enviar as informações corretas.',
-        status: 'Feedback Necessário',
-        timestamp: '2023-10-24T09:00:00Z',
-        category: 'Marketing'
-    },
-    {
-        id: 'msg-010',
-        user: '@patricia_lima',
-        message: 'Tenho interesse em revender seus produtos. Quais são as condições?',
-        aiResponse: 'Que ótimo, Patrícia! Para revendedores, temos um programa exclusivo. Por favor, preencha este formulário ([link do formulário]) e nossa equipe comercial entrará em contato com os detalhes. Boas vendas!',
-        status: 'Resolvido pela IA',
-        timestamp: '2023-10-24T10:10:00Z',
-        category: 'Vendas'
-    }
+    { id: 'msg-001', user: '@marcos_silva', message: 'Olá, gostaria de saber sobre o status do meu pedido #12345. Já faz 5 dias e não tive atualização.', aiResponse: 'Olá Marcos! Seu pedido #12345 está em separação e será enviado em breve. Você receberá um e-mail com o código de rastreio em até 24h. Agradecemos a sua paciência!', status: 'Resolvido pela IA', timestamp: '2023-10-26T10:30:00Z', category: 'Suporte', sentiment: 'Neutro', priority: 'Média', channel: 'DM' },
+    { id: 'msg-002', user: '@ana_vaz', message: 'Qual o valor do curso de marketing digital? E quando começa a próxima turma?', aiResponse: 'Olá Ana! O curso de marketing digital custa R$ 1.500,00 e a próxima turma inicia no dia 15 de novembro. Temos condições especiais para matrículas antecipadas! Posso te enviar o link?', status: 'Resolvido pela IA', timestamp: '2023-10-26T11:15:00Z', category: 'Vendas', sentiment: 'Positivo', priority: 'Média', channel: 'DM' },
+    { id: 'msg-003', user: '@joao_pereira', message: 'Minha conta foi bloqueada sem motivo aparente. Preciso de ajuda urgente!', aiResponse: 'Lamentamos o ocorrido, João! Para sua segurança, não temos acesso a dados de conta por aqui. Um de nossos especialistas entrará em contato em breve para resolver seu problema. Por favor, aguarde.', status: 'Pendente Atendimento', timestamp: '2023-10-26T12:00:00Z', category: 'Suporte', sentiment: 'Negativo', priority: 'Alta', channel: 'DM' },
+    { id: 'msg-004', user: '@carolina_souza', message: 'Vocês entregam para o Rio de Janeiro? Quanto tempo leva?', aiResponse: 'Sim, Carolina! Entregamos em todo o Brasil. Para o Rio de Janeiro, o prazo médio de entrega é de 5 a 7 dias úteis, após a confirmação do pagamento. Qualquer dúvida, estamos à disposição!', status: 'Resolvido pela IA', timestamp: '2023-10-26T13:40:00Z', category: 'Geral', sentiment: 'Neutro', priority: 'Baixa', channel: 'DM' },
+    { id: 'msg-005', user: '@pedro_almeida', message: 'Gostaria de agendar uma reunião para discutir uma parceria de longo prazo. É possível?', aiResponse: 'Olá Pedro! Que ótima notícia! Para parcerias, nosso time de negócios precisa de mais detalhes. Encaminhamos sua mensagem e em breve você será contatado para agendamento. Grato!', status: 'Pendente Atendimento', timestamp: '2023-10-26T14:55:00Z', category: 'Marketing', sentiment: 'Positivo', priority: 'Alta', channel: 'DM' },
+    { id: 'msg-006', user: '@maria_eduarda', message: 'Qual o horário de funcionamento do suporte técnico?', aiResponse: 'Nosso suporte técnico funciona de segunda a sexta, das 9h às 18h. Se precisar de ajuda fora desse horário, por favor, envie sua questão e responderemos o mais breve possível no próximo dia útil.', status: 'Resolvido pela IA', timestamp: '2023-10-25T16:00:00Z', category: 'Suporte', sentiment: 'Neutro', priority: 'Baixa', channel: 'Comentário' },
+    { id: 'msg-007', user: '@rafael_gomes', message: 'Meu pagamento não foi aprovado, mas o valor foi debitado do meu cartão.', aiResponse: 'Prezado Rafael, pedimos desculpas pelo transtorno. Por favor, envie o comprovante de débito e o ID do pedido para nosso e-mail suporte@exemplo.com. Nossa equipe irá verificar e resolver isso rapidamente.', status: 'Em Análise', timestamp: '2023-10-25T17:20:00Z', category: 'Financeiro', sentiment: 'Negativo', priority: 'Alta', channel: 'DM' },
+    { id: 'msg-008', user: '@julia_santos', message: 'Quais são as novas funcionalidades da última atualização do sistema?', aiResponse: 'Olá Julia! Na nossa última atualização, implementamos X, Y e Z. Você pode conferir todos os detalhes em nosso blog: [link do blog]. Se tiver dúvidas, nos avise!', status: 'Resolvido pela IA', timestamp: '2023-10-25T18:30:00Z', category: 'Geral', sentiment: 'Neutro', priority: 'Média', channel: 'Comentário' },
+    { id: 'msg-009', user: '@lucas_ferreira', message: 'Recebi um e-mail de vocês sobre uma promoção, mas o link não funciona. Podem me ajudar?', aiResponse: 'Lamentamos o inconveniente, Lucas! Poderia nos informar qual e-mail promocional você recebeu? Vamos verificar o link e te enviar as informações corretas.', status: 'Feedback Necessário', timestamp: '2023-10-24T09:00:00Z', category: 'Marketing', sentiment: 'Negativo', priority: 'Média', channel: 'DM' },
+    { id: 'msg-010', user: '@patricia_lima', message: 'Tenho interesse em revender seus produtos. Quais são as condições?', aiResponse: 'Que ótimo, Patrícia! Para revendedores, temos um programa exclusivo. Por favor, preencha este formulário ([link do formulário]) e nossa equipe comercial entrará em contato com os detalhes. Boas vendas!', status: 'Resolvido pela IA', timestamp: '2023-10-24T10:10:00Z', category: 'Vendas', sentiment: 'Positivo', priority: 'Média', channel: 'DM' },
+    { id: 'msg-011', user: '@guilherme_costa', message: 'Achei o post de vocês incrível! Parabéns!', aiResponse: 'Que ótimo, Guilherme! Ficamos muito felizes que tenha gostado do nosso conteúdo. Agradecemos o carinho e continue nos acompanhando para mais novidades!', status: 'Resolvido pela IA', timestamp: '2023-10-24T11:00:00Z', category: 'Engajamento', sentiment: 'Muito Positivo', priority: 'Baixa', channel: 'Comentário' },
+    { id: 'msg-012', user: '@fernanda_melo', message: 'Não consigo acessar minha conta. A senha não funciona e o email de recuperação não chega.', aiResponse: 'Olá Fernanda! Para problemas de acesso, por favor, verifique sua caixa de spam. Caso não encontre o email, nossa equipe de suporte pode ajudar. Um especialista será acionado.', status: 'Pendente Atendimento', timestamp: '2023-10-24T12:30:00Z', category: 'Suporte', sentiment: 'Negativo', priority: 'Alta', channel: 'DM' },
+    { id: 'msg-013', user: '@ricardo_junior', message: 'Quero mudar meu plano para o premium. Como faço?', aiResponse: 'Olá Ricardo! Que excelente escolha! Para fazer o upgrade do seu plano para o premium, acesse a área de "Minha Conta" em nosso site e selecione a opção "Mudar Plano". Qualquer dificuldade, estamos aqui!', status: 'Resolvido pela IA', timestamp: '2023-10-23T14:00:00Z', category: 'Vendas', sentiment: 'Positivo', priority: 'Média', channel: 'DM' },
+    { id: 'msg-014', user: '@sofia_vieira', message: 'Onde encontro o FAQ de vocês?', aiResponse: 'Olá Sofia! Nosso FAQ está disponível em www.exemplo.com/faq. Lá você encontra respostas para as perguntas mais frequentes. Se não encontrar o que procura, nos diga!', status: 'Resolvido pela IA', timestamp: '2023-10-23T15:10:00Z', category: 'Geral', sentiment: 'Neutro', priority: 'Baixa', channel: 'Comentário' }
 ];
 
-const categories = ['Todas', 'Suporte', 'Vendas', 'Geral', 'Marketing'];
-const statuses = ['Todos', 'Resolvido pela IA', 'Pendente Atendimento', 'Em Análise', 'Feedback Necessário'];
+const categories = ['Todas', 'Suporte', 'Vendas', 'Geral', 'Marketing', 'Engajamento', 'Financeiro'];
+const statuses = ['Todos', 'Resolvido pela IA', 'Pendente Atendimento', 'Em Análise', 'Feedback Necessário', 'Simulado'];
+const sentiments = ['Todos', 'Muito Positivo', 'Positivo', 'Neutro', 'Negativo', 'Muito Negativo'];
+const priorities = ['Todas', 'Alta', 'Média', 'Baixa'];
+const channels = ['Todos', 'DM', 'Comentário'];
 
 // Função auxiliar para formatar data
 const formatDate = (isoString) => {
     const date = new Date(isoString);
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const hours = String(date.getHours()).padStart(2, '0');
-    const minutes = String(date.getMinutes()).padStart(2, '0');
-    return `${day}/${month} ${hours}:${minutes}`;
+    const options = {
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+    };
+    return date.toLocaleString('pt-BR', options).replace(',', '');
 };
 
 // Mapeamento de status para classes CSS
@@ -153,6 +109,18 @@ const getStatusClass = (status) => {
         default: return '';
     }
 };
+
+// Mapeamento de sentimento para classes CSS ou ícones
+const getSentimentClass = (sentiment) => {
+    switch (sentiment) {
+        case 'Muito Positivo': return 'sentiment-positive-strong';
+        case 'Positivo': return 'sentiment-positive';
+        case 'Neutro': return 'sentiment-neutral';
+        case 'Negativo': return 'sentiment-negative';
+        case 'Muito Negativo': return 'sentiment-negative-strong';
+        default: return '';
+    }
+};
 ---
 
 <!DOCTYPE html>
@@ -160,46 +128,70 @@ const getStatusClass = (status) => {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dash AI Instagram - Automação de Mensagens</title>
+    <title>Dash IA Instagram - Automação de Mensagens</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Importação do Iconify para ícones -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
 </head>
 <body>
     <header>
-        <div class="container">
-            <div class="logo">Dash AI Instagram</div>
+        <div class="container header-content">
+            <div class="logo">
+                <iconify-icon icon="mdi:instagram" class="logo-icon"></iconify-icon>
+                Dash AI Instagram
+            </div>
             <nav>
                 <ul>
-                    <li><a href="#">Visão Geral</a></li>
-                    <li><a href="#">Mensagens</a></li>
-                    <li><a href="#">Simulador IA</a></li>
+                    <li><a href="#overview-section" class="active">Visão Geral</a></li>
+                    <li><a href="#messages-section">Mensagens</a></li>
+                    <li><a href="#ai-simulator">Simulador IA</a></li>
                 </ul>
             </nav>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <iconify-icon icon="mdi:menu"></iconify-icon>
+            </button>
         </div>
     </header>
 
     <main class="container">
-        <section>
+        <section id="hero-section" class="hero-section">
             <h1>Dashboard de Automação de Mensagens Instagram com IA</h1>
-            <p>Monitore e gerencie as interações automatizadas da sua inteligência artificial no Instagram.</p>
+            <p class="subtitle">Otimize a comunicação com IA, 24/7. Monitore, gerencie e responda instantaneamente.</p>
+        </section>
+
+        <section id="overview-section" class="overview-section">
+            <h2>Métricas Chave de Desempenho</h2>
+            <p class="section-description">Visão geral rápida sobre o impacto da inteligência artificial na automação de mensagens.</p>
 
             <div class="metrics-grid">
                 {kpis.map(kpi => (
                     <div class="metric-card">
-                        <h3>{kpi.title}</h3>
+                        <div class="metric-header">
+                            <iconify-icon icon={kpi.icon} class="metric-icon"></iconify-icon>
+                            <h3>{kpi.title}</h3>
+                        </div>
                         <p class="value" style={{ color: kpi.color }}>{kpi.value}</p>
-                        <p class="description">{kpi.description}</p>
+                        <div class="metric-footer">
+                            <p class="description">{kpi.description}</p>
+                            <span class={`trend ${kpi.trendDirection}`}>
+                                {kpi.trendDirection === 'up' && <iconify-icon icon="mdi:arrow-top-right"></iconify-icon>}
+                                {kpi.trendDirection === 'down' && <iconify-icon icon="mdi:arrow-bottom-left"></iconify-icon>}
+                                {kpi.trendValue}
+                            </span>
+                        </div>
                     </div>
                 ))}
             </div>
         </section>
 
-        <section class="messages-section">
+        <section id="messages-section" class="messages-section">
             <div class="messages-header">
-                <h2>Mensagens Recentes</h2>
+                <h2>Mensagens Recentes e Gerenciamento</h2>
+                <p class="section-description">Visualize e filtre as interações mais recentes com sua audiência no Instagram.</p>
                 <div class="filter-controls">
-                    <div>
+                    <div class="filter-group">
                         <label for="category-filter">Categoria:</label>
                         <select id="category-filter">
                             {categories.map(cat => (
@@ -207,7 +199,7 @@ const getStatusClass = (status) => {
                             ))}
                         </select>
                     </div>
-                    <div>
+                    <div class="filter-group">
                         <label for="status-filter">Status:</label>
                         <select id="status-filter">
                             {statuses.map(s => (
@@ -215,9 +207,34 @@ const getStatusClass = (status) => {
                             ))}
                         </select>
                     </div>
-                    <div>
+                    <div class="filter-group">
+                        <label for="sentiment-filter">Sentimento:</label>
+                        <select id="sentiment-filter">
+                            {sentiments.map(s => (
+                                <option value={s === 'Todos' ? '' : s}>{s}</option>
+                            ))}
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="priority-filter">Prioridade:</label>
+                        <select id="priority-filter">
+                            {priorities.map(p => (
+                                <option value={p === 'Todas' ? '' : p}>{p}</option>
+                            ))}
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="channel-filter">Canal:</label>
+                        <select id="channel-filter">
+                            {channels.map(c => (
+                                <option value={c === 'Todos' ? '' : c}>{c}</option>
+                            ))}
+                        </select>
+                    </div>
+                    <div class="filter-group search-group">
                         <label for="search-input">Buscar:</label>
                         <input type="search" id="search-input" placeholder="Buscar por mensagem ou usuário..." />
+                        <iconify-icon icon="mdi:magnify"></iconify-icon>
                     </div>
                 </div>
             </div>
@@ -231,50 +248,58 @@ const getStatusClass = (status) => {
                             <th>Resposta da IA</th>
                             <th>Status</th>
                             <th>Categoria</th>
+                            <th>Sentimento</th>
+                            <th>Prioridade</th>
+                            <th>Canal</th>
                             <th>Data/Hora</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody id="messages-tbody">
-                        {allMessages.map(msg => (
-                            <tr data-category={msg.category} data-status={msg.status}>
-                                <td>{msg.user}</td>
-                                <td>{msg.message}</td>
-                                <td>{msg.aiResponse}</td>
-                                <td><span class={`status-badge ${getStatusClass(msg.status)}`}>{msg.status}</span></td>
-                                <td>{msg.category}</td>
-                                <td>{formatDate(msg.timestamp)}</td>
-                            </tr>
-                        ))}
+                        {/* Mensagens serão renderizadas via JS */}
                     </tbody>
                 </table>
 
                 <div class="messages-cards" id="messages-cards-container">
-                    {allMessages.map(msg => (
-                        <div class="message-card-item" data-category={msg.category} data-status={msg.status}>
-                            <p><strong>Usuário:</strong> {msg.user}</p>
-                            <p><strong>Mensagem:</strong> <span class="message-content">{msg.message}</span></p>
-                            <p><strong>Resposta IA:</strong> <span class="message-content">{msg.aiResponse}</span></p>
-                            <p><strong>Status:</strong> <span class={`status-badge ${getStatusClass(msg.status)}`}>{msg.status}</span></p>
-                            <p><strong>Categoria:</strong> {msg.category}</p>
-                            <p><strong>Data:</strong> {formatDate(msg.timestamp)}</p>
-                        </div>
-                    ))}
+                    {/* Mensagens serão renderizadas via JS */}
+                </div>
+                <div id="no-messages-found" class="no-messages" style="display: none;">
+                    <iconify-icon icon="mdi:message-off-outline"></iconify-icon>
+                    <p>Nenhuma mensagem encontrada com os filtros selecionados.</p>
                 </div>
             </div>
         </section>
 
-        <section class="ai-simulator">
+        <section id="ai-simulator" class="ai-simulator">
             <h2>Simulador de Respostas da IA</h2>
-            <p style="text-align: center; color: var(--text-color-light); margin-bottom: 2rem;">Teste como nossa inteligência artificial responderia a diferentes tipos de mensagens.</p>
+            <p class="section-description">Teste como nossa inteligência artificial responderia a diferentes tipos de mensagens em tempo real.</p>
             <form id="simulator-form" class="simulator-form">
                 <textarea id="user-message-input" placeholder="Digite a mensagem do usuário aqui..." required></textarea>
-                <button type="submit">Simular Resposta da IA</button>
+                <div class="simulator-actions">
+                    <button type="submit" class="simulate-button">
+                        <iconify-icon icon="mdi:robot-send-outline"></iconify-icon> Simular Resposta da IA
+                    </button>
+                    <button type="button" id="add-to-log-button" class="add-to-log-button" style="display: none;">
+                        <iconify-icon icon="mdi:plus-circle-outline"></iconify-icon> Adicionar ao Log
+                    </button>
+                </div>
             </form>
             <div id="simulator-results" class="simulator-results">
-                <h3>Resposta Gerada pela IA:</h3>
-                <p id="ai-response-output"></p>
-                <p style="margin-top: 1em; font-size: 0.85em; color: var(--text-color-light);">
-                    (Esta é uma simulação com base em dados mocados, não um modelo de IA real.)
+                <h3>Resultados da Simulação:</h3>
+                <p><strong>Resposta Gerada pela IA:</strong> <span id="ai-response-output"></span></p>
+                <p><strong>Categoria Detectada:</strong> <span id="ai-category-output"></span></p>
+                <p><strong>Status Proposto:</strong> <span id="ai-status-output"><span class="status-badge"></span></span></p>
+                <p><strong>Sentimento Detectado:</strong> <span id="ai-sentiment-output"><span class="sentiment-badge"></span></span></p>
+                <div class="simulator-actions-output">
+                    <button class="escalate-button">
+                        <iconify-icon icon="mdi:account-alert-outline"></iconify-icon> Encaminhar para Humano
+                    </button>
+                    <button class="resolve-button">
+                        <iconify-icon icon="mdi:check-circle-outline"></iconify-icon> Marcar como Resolvido
+                    </button>
+                </div>
+                <p class="disclaimer">
+                    (Esta é uma simulação com base em dados mocados, não um modelo de IA real. As ações são ilustrativas.)
                 </p>
             </div>
         </section>
@@ -284,19 +309,24 @@ const getStatusClass = (status) => {
         // Atenção: Os dados e funções helper abaixo são duplicados do frontmatter Astro
         // para garantir que o script client-side funcione de forma independente (is:inline)
         // sem depender do contexto do servidor Astro.
-        // Em um projeto real, estes seriam importados de um módulo JS compartilhado.
+        // Em um projeto real, estes seriam importados de um módulo JS compartilhado ou
+        // passados via props para componentes Astro + script.
 
-        const allMessages = [
-            { id: 'msg-001', user: '@marcos_silva', message: 'Olá, gostaria de saber sobre o status do meu pedido #12345. Já faz 5 dias e não tive atualização.', aiResponse: 'Olá Marcos! Seu pedido #12345 está em separação e será enviado em breve. Você receberá um e-mail com o código de rastreio em até 24h. Agradecemos a sua paciência!', status: 'Resolvido pela IA', timestamp: '2023-10-26T10:30:00Z', category: 'Suporte' },
-            { id: 'msg-002', user: '@ana_vaz', message: 'Qual o valor do curso de marketing digital? E quando começa a próxima turma?', aiResponse: 'Olá Ana! O curso de marketing digital custa R$ 1.500,00 e a próxima turma inicia no dia 15 de novembro. Temos condições especiais para matrículas antecipadas! Posso te enviar o link?', status: 'Resolvido pela IA', timestamp: '2023-10-26T11:15:00Z', category: 'Vendas' },
-            { id: 'msg-003', user: '@joao_pereira', message: 'Minha conta foi bloqueada sem motivo aparente. Preciso de ajuda urgente!', aiResponse: 'Lamentamos o ocorrido, João! Para sua segurança, não temos acesso a dados de conta por aqui. Um de nossos especialistas entrará em contato em breve para resolver seu problema. Por favor, aguarde.', status: 'Pendente Atendimento', timestamp: '2023-10-26T12:00:00Z', category: 'Suporte' },
-            { id: 'msg-004', user: '@carolina_souza', message: 'Vocês entregam para o Rio de Janeiro? Quanto tempo leva?', aiResponse: 'Sim, Carolina! Entregamos em todo o Brasil. Para o Rio de Janeiro, o prazo médio de entrega é de 5 a 7 dias úteis, após a confirmação do pagamento. Qualquer dúvida, estamos à disposição!', status: 'Resolvido pela IA', timestamp: '2023-10-26T13:40:00Z', category: 'Geral' },
-            { id: 'msg-005', user: '@pedro_almeida', message: 'Gostaria de agendar uma reunião para discutir uma parceria de longo prazo. É possível?', aiResponse: 'Olá Pedro! Que ótima notícia! Para parcerias, nosso time de negócios precisa de mais detalhes. Encaminhamos sua mensagem e em breve você será contatado para agendamento. Grato!', status: 'Pendente Atendimento', timestamp: '2023-10-26T14:55:00Z', category: 'Marketing' },
-            { id: 'msg-006', user: '@maria_eduarda', message: 'Qual o horário de funcionamento do suporte técnico?', aiResponse: 'Nosso suporte técnico funciona de segunda a sexta, das 9h às 18h. Se precisar de ajuda fora desse horário, por favor, envie sua questão e responderemos o mais breve possível no próximo dia útil.', status: 'Resolvido pela IA', timestamp: '2023-10-25T16:00:00Z', category: 'Suporte' },
-            { id: 'msg-007', user: '@rafael_gomes', message: 'Meu pagamento não foi aprovado, mas o valor foi debitado do meu cartão.', aiResponse: 'Prezado Rafael, pedimos desculpas pelo transtorno. Por favor, envie o comprovante de débito e o ID do pedido para nosso e-mail suporte@exemplo.com. Nossa equipe irá verificar e resolver isso rapidamente.', status: 'Em Análise', timestamp: '2023-10-25T17:20:00Z', category: 'Suporte' },
-            { id: 'msg-008', user: '@julia_santos', message: 'Quais são as novas funcionalidades da última atualização do sistema?', aiResponse: 'Olá Julia! Na nossa última atualização, implementamos X, Y e Z. Você pode conferir todos os detalhes em nosso blog: [link do blog]. Se tiver dúvidas, nos avise!', status: 'Resolvido pela IA', timestamp: '2023-10-25T18:30:00Z', category: 'Geral' },
-            { id: 'msg-009', user: '@lucas_ferreira', message: 'Recebi um e-mail de vocês sobre uma promoção, mas o link não funciona. Podem me ajudar?', aiResponse: 'Lamentamos o inconveniente, Lucas! Poderia nos informar qual e-mail promocional você recebeu? Vamos verificar o link e te enviar as informações corretas.', status: 'Feedback Necessário', timestamp: '2023-10-24T09:00:00Z', category: 'Marketing' },
-            { id: 'msg-010', user: '@patricia_lima', message: 'Tenho interesse em revender seus produtos. Quais são as condições?', aiResponse: 'Que ótimo, Patrícia! Para revendedores, temos um programa exclusivo. Por favor, preencha este formulário ([link do formulário]) e nossa equipe comercial entrará em contato com os detalhes. Boas vendas!', status: 'Resolvido pela IA', timestamp: '2023-10-24T10:10:00Z', category: 'Vendas' }
+        let allMessages = [
+            { id: 'msg-001', user: '@marcos_silva', message: 'Olá, gostaria de saber sobre o status do meu pedido #12345. Já faz 5 dias e não tive atualização.', aiResponse: 'Olá Marcos! Seu pedido #12345 está em separação e será enviado em breve. Você receberá um e-mail com o código de rastreio em até 24h. Agradecemos a sua paciência!', status: 'Resolvido pela IA', timestamp: '2023-10-26T10:30:00Z', category: 'Suporte', sentiment: 'Neutro', priority: 'Média', channel: 'DM' },
+            { id: 'msg-002', user: '@ana_vaz', message: 'Qual o valor do curso de marketing digital? E quando começa a próxima turma?', aiResponse: 'Olá Ana! O curso de marketing digital custa R$ 1.500,00 e a próxima turma inicia no dia 15 de novembro. Temos condições especiais para matrículas antecipadas! Posso te enviar o link?', status: 'Resolvido pela IA', timestamp: '2023-10-26T11:15:00Z', category: 'Vendas', sentiment: 'Positivo', priority: 'Média', channel: 'DM' },
+            { id: 'msg-003', user: '@joao_pereira', message: 'Minha conta foi bloqueada sem motivo aparente. Preciso de ajuda urgente!', aiResponse: 'Lamentamos o ocorrido, João! Para sua segurança, não temos acesso a dados de conta por aqui. Um de nossos especialistas entrará em contato em breve para resolver seu problema. Por favor, aguarde.', status: 'Pendente Atendimento', timestamp: '2023-10-26T12:00:00Z', category: 'Suporte', sentiment: 'Negativo', priority: 'Alta', channel: 'DM' },
+            { id: 'msg-004', user: '@carolina_souza', message: 'Vocês entregam para o Rio de Janeiro? Quanto tempo leva?', aiResponse: 'Sim, Carolina! Entregamos em todo o Brasil. Para o Rio de Janeiro, o prazo médio de entrega é de 5 a 7 dias úteis, após a confirmação do pagamento. Qualquer dúvida, estamos à disposição!', status: 'Resolvido pela IA', timestamp: '2023-10-26T13:40:00Z', category: 'Geral', sentiment: 'Neutro', priority: 'Baixa', channel: 'DM' },
+            { id: 'msg-005', user: '@pedro_almeida', message: 'Gostaria de agendar uma reunião para discutir uma parceria de longo prazo. É possível?', aiResponse: 'Olá Pedro! Que ótima notícia! Para parcerias, nosso time de negócios precisa de mais detalhes. Encaminhamos sua mensagem e em breve você será contatado para agendamento. Grato!', status: 'Pendente Atendimento', timestamp: '2023-10-26T14:55:00Z', category: 'Marketing', sentiment: 'Positivo', priority: 'Alta', channel: 'DM' },
+            { id: 'msg-006', user: '@maria_eduarda', message: 'Qual o horário de funcionamento do suporte técnico?', aiResponse: 'Nosso suporte técnico funciona de segunda a sexta, das 9h às 18h. Se precisar de ajuda fora desse horário, por favor, envie sua questão e responderemos o mais breve possível no próximo dia útil.', status: 'Resolvido pela IA', timestamp: '2023-10-25T16:00:00Z', category: 'Suporte', sentiment: 'Neutro', priority: 'Baixa', channel: 'Comentário' },
+            { id: 'msg-007', user: '@rafael_gomes', message: 'Meu pagamento não foi aprovado, mas o valor foi debitado do meu cartão.', aiResponse: 'Prezado Rafael, pedimos desculpas pelo transtorno. Por favor, envie o comprovante de débito e o ID do pedido para nosso e-mail suporte@exemplo.com. Nossa equipe irá verificar e resolver isso rapidamente.', status: 'Em Análise', timestamp: '2023-10-25T17:20:00Z', category: 'Financeiro', sentiment: 'Negativo', priority: 'Alta', channel: 'DM' },
+            { id: 'msg-008', user: '@julia_santos', message: 'Quais são as novas funcionalidades da última atualização do sistema?', aiResponse: 'Olá Julia! Na nossa última atualização, implementamos X, Y e Z. Você pode conferir todos os detalhes em nosso blog: [link do blog]. Se tiver dúvidas, nos avise!', status: 'Resolvido pela IA', timestamp: '2023-10-25T18:30:00Z', category: 'Geral', sentiment: 'Neutro', priority: 'Média', channel: 'Comentário' },
+            { id: 'msg-009', user: '@lucas_ferreira', message: 'Recebi um e-mail de vocês sobre uma promoção, mas o link não funciona. Podem me ajudar?', aiResponse: 'Lamentamos o inconveniente, Lucas! Poderia nos informar qual e-mail promocional você recebeu? Vamos verificar o link e te enviar as informações corretas.', status: 'Feedback Necessário', timestamp: '2023-10-24T09:00:00Z', category: 'Marketing', sentiment: 'Negativo', priority: 'Média', channel: 'DM' },
+            { id: 'msg-010', user: '@patricia_lima', message: 'Tenho interesse em revender seus produtos. Quais são as condições?', aiResponse: 'Que ótimo, Patrícia! Para revendedores, temos um programa exclusivo. Por favor, preencha este formulário ([link do formulário]) e nossa equipe comercial entrará em contato com os detalhes. Boas vendas!', status: 'Resolvido pela IA', timestamp: '2023-10-24T10:10:00Z', category: 'Vendas', sentiment: 'Positivo', priority: 'Média', channel: 'DM' },
+            { id: 'msg-011', user: '@guilherme_costa', message: 'Achei o post de vocês incrível! Parabéns!', aiResponse: 'Que ótimo, Guilherme! Ficamos muito felizes que tenha gostado do nosso conteúdo. Agradecemos o carinho e continue nos acompanhando para mais novidades!', status: 'Resolvido pela IA', timestamp: '2023-10-24T11:00:00Z', category: 'Engajamento', sentiment: 'Muito Positivo', priority: 'Baixa', channel: 'Comentário' },
+            { id: 'msg-012', user: '@fernanda_melo', message: 'Não consigo acessar minha conta. A senha não funciona e o email de recuperação não chega.', aiResponse: 'Olá Fernanda! Para problemas de acesso, por favor, verifique sua caixa de spam. Caso não encontre o email, nossa equipe de suporte pode ajudar. Um especialista será acionado.', status: 'Pendente Atendimento', timestamp: '2023-10-24T12:30:00Z', category: 'Suporte', sentiment: 'Negativo', priority: 'Alta', channel: 'DM' },
+            { id: 'msg-013', user: '@ricardo_junior', message: 'Quero mudar meu plano para o premium. Como faço?', aiResponse: 'Olá Ricardo! Que excelente escolha! Para fazer o upgrade do seu plano para o premium, acesse a área de "Minha Conta" em nosso site e selecione a opção "Mudar Plano". Qualquer dificuldade, estamos aqui!', status: 'Resolvido pela IA', timestamp: '2023-10-23T14:00:00Z', category: 'Vendas', sentiment: 'Positivo', priority: 'Média', channel: 'DM' },
+            { id: 'msg-014', user: '@sofia_vieira', message: 'Onde encontro o FAQ de vocês?', aiResponse: 'Olá Sofia! Nosso FAQ está disponível em www.exemplo.com/faq. Lá você encontra respostas para as perguntas mais frequentes. Se não encontrar o que procura, nos diga!', status: 'Resolvido pela IA', timestamp: '2023-10-23T15:10:00Z', category: 'Geral', sentiment: 'Neutro', priority: 'Baixa', channel: 'Comentário' }
         ];
 
         // Mapeamento de status para classes CSS (repetido para o script client-side)
@@ -311,22 +341,41 @@ const getStatusClass = (status) => {
             }
         };
 
+        const getSentimentClass = (sentiment) => {
+            switch (sentiment) {
+                case 'Muito Positivo': return 'sentiment-positive-strong';
+                case 'Positivo': return 'sentiment-positive';
+                case 'Neutro': return 'sentiment-neutral';
+                case 'Negativo': return 'sentiment-negative';
+                case 'Muito Negativo': return 'sentiment-negative-strong';
+                default: return '';
+            }
+        };
+
         // Função auxiliar para formatar data (repetido para o script client-side)
         const formatDate = (isoString) => {
             const date = new Date(isoString);
-            const day = String(date.getDate()).padStart(2, '0');
-            const month = String(date.getMonth() + 1).padStart(2, '0');
-            const hours = String(date.getHours()).padStart(2, '0');
-            const minutes = String(date.getMinutes()).padStart(2, '0');
-            return `${day}/${month} ${hours}:${minutes}`;
+            const options = {
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            };
+            return date.toLocaleString('pt-BR', options).replace(',', '');
         };
 
         // Elementos do DOM
         const categoryFilter = document.getElementById('category-filter');
         const statusFilter = document.getElementById('status-filter');
+        const sentimentFilter = document.getElementById('sentiment-filter');
+        const priorityFilter = document.getElementById('priority-filter');
+        const channelFilter = document.getElementById('channel-filter');
         const searchInput = document.getElementById('search-input');
         const messagesTbody = document.getElementById('messages-tbody');
         const messagesCardsContainer = document.getElementById('messages-cards-container');
+        const noMessagesFound = document.getElementById('no-messages-found');
 
         // Função para renderizar mensagens
         function renderMessages(filteredMsgs) {
@@ -334,40 +383,82 @@ const getStatusClass = (status) => {
             messagesCardsContainer.innerHTML = ''; // Limpa os cards
 
             if (filteredMsgs.length === 0) {
-                messagesTbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 20px;">Nenhuma mensagem encontrada.</td></tr>';
-                messagesCardsContainer.innerHTML = '<div style="text-align: center; padding: 20px;">Nenhuma mensagem encontrada.</div>';
+                messagesTbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 20px;"></td></tr>'; // Vazia para mostrar o div de no messages
+                noMessagesFound.style.display = 'flex';
                 return;
             }
+
+            noMessagesFound.style.display = 'none';
 
             filteredMsgs.forEach(msg => {
                 // Renderizar linha da tabela
                 const tr = document.createElement('tr');
-                tr.setAttribute('data-category', msg.category);
-                tr.setAttribute('data-status', msg.status);
+                tr.setAttribute('data-id', msg.id);
                 tr.innerHTML = `
                     <td>${msg.user}</td>
                     <td>${msg.message}</td>
                     <td>${msg.aiResponse}</td>
                     <td><span class="status-badge ${getStatusClass(msg.status)}">${msg.status}</span></td>
                     <td>${msg.category}</td>
+                    <td><span class="sentiment-badge ${getSentimentClass(msg.sentiment)}">${msg.sentiment}</span></td>
+                    <td>${msg.priority}</td>
+                    <td>${msg.channel}</td>
                     <td>${formatDate(msg.timestamp)}</td>
+                    <td>
+                        <div class="message-actions">
+                            <button class="action-button escalate-action" title="Escalar para Humano"><iconify-icon icon="mdi:account-alert-outline"></iconify-icon></button>
+                            <button class="action-button resolve-action" title="Marcar como Resolvido"><iconify-icon icon="mdi:check-circle-outline"></iconify-icon></button>
+                        </div>
+                    </td>
                 `;
                 messagesTbody.appendChild(tr);
 
                 // Renderizar card para mobile
                 const card = document.createElement('div');
                 card.classList.add('message-card-item');
-                card.setAttribute('data-category', msg.category);
-                card.setAttribute('data-status', msg.status);
+                card.setAttribute('data-id', msg.id);
                 card.innerHTML = `
                     <p><strong>Usuário:</strong> ${msg.user}</p>
                     <p><strong>Mensagem:</strong> <span class="message-content">${msg.message}</span></p>
                     <p><strong>Resposta IA:</strong> <span class="message-content">${msg.aiResponse}</span></p>
                     <p><strong>Status:</strong> <span class="status-badge ${getStatusClass(msg.status)}">${msg.status}</span></p>
                     <p><strong>Categoria:</strong> ${msg.category}</p>
+                    <p><strong>Sentimento:</strong> <span class="sentiment-badge ${getSentimentClass(msg.sentiment)}">${msg.sentiment}</span></p>
+                    <p><strong>Prioridade:</strong> ${msg.priority}</p>
+                    <p><strong>Canal:</strong> ${msg.channel}</p>
                     <p><strong>Data:</strong> ${formatDate(msg.timestamp)}</p>
+                    <div class="message-actions">
+                        <button class="action-button escalate-action" title="Escalar para Humano"><iconify-icon icon="mdi:account-alert-outline"></iconify-icon> Escalar</button>
+                        <button class="action-button resolve-action" title="Marcar como Resolvido"><iconify-icon icon="mdi:check-circle-outline"></iconify-icon> Resolver</button>
+                    </div>
                 `;
                 messagesCardsContainer.appendChild(card);
+            });
+
+            // Adiciona listeners para os botões de ação (exemplo)
+            messagesTbody.querySelectorAll('.escalate-action').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const row = e.target.closest('tr');
+                    alert(`Mensagem do usuário ${row.querySelector('td:first-child').textContent} escalada!`);
+                });
+            });
+            messagesTbody.querySelectorAll('.resolve-action').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const row = e.target.closest('tr');
+                    alert(`Mensagem do usuário ${row.querySelector('td:first-child').textContent} marcada como resolvida!`);
+                });
+            });
+            messagesCardsContainer.querySelectorAll('.escalate-action').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const card = e.target.closest('.message-card-item');
+                    alert(`Mensagem do usuário ${card.querySelector('p:nth-child(1)').textContent.split(': ')[1]} escalada!`);
+                });
+            });
+            messagesCardsContainer.querySelectorAll('.resolve-action').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const card = e.target.closest('.message-card-item');
+                    alert(`Mensagem do usuário ${card.querySelector('p:nth-child(1)').textContent.split(': ')[1]} marcada como resolvida!`);
+                });
             });
         }
 
@@ -375,6 +466,9 @@ const getStatusClass = (status) => {
         function filterAndSearchMessages() {
             const selectedCategory = categoryFilter.value;
             const selectedStatus = statusFilter.value;
+            const selectedSentiment = sentimentFilter.value;
+            const selectedPriority = priorityFilter.value;
+            const selectedChannel = channelFilter.value;
             const searchTerm = searchInput.value.toLowerCase();
 
             let filteredMsgs = allMessages;
@@ -387,11 +481,24 @@ const getStatusClass = (status) => {
                 filteredMsgs = filteredMsgs.filter(msg => msg.status === selectedStatus);
             }
 
+            if (selectedSentiment !== '') {
+                filteredMsgs = filteredMsgs.filter(msg => msg.sentiment === selectedSentiment);
+            }
+
+            if (selectedPriority !== '') {
+                filteredMsgs = filteredMsgs.filter(msg => msg.priority === selectedPriority);
+            }
+
+            if (selectedChannel !== '') {
+                filteredMsgs = filteredMsgs.filter(msg => msg.channel === selectedChannel);
+            }
+
             if (searchTerm !== '') {
                 filteredMsgs = filteredMsgs.filter(msg =>
                     msg.user.toLowerCase().includes(searchTerm) ||
                     msg.message.toLowerCase().includes(searchTerm) ||
-                    msg.aiResponse.toLowerCase().includes(searchTerm)
+                    msg.aiResponse.toLowerCase().includes(searchTerm) ||
+                    msg.category.toLowerCase().includes(searchTerm)
                 );
             }
 
@@ -401,6 +508,9 @@ const getStatusClass = (status) => {
         // Adicionar listeners para os filtros e busca
         categoryFilter.addEventListener('change', filterAndSearchMessages);
         statusFilter.addEventListener('change', filterAndSearchMessages);
+        sentimentFilter.addEventListener('change', filterAndSearchMessages);
+        priorityFilter.addEventListener('change', filterAndSearchMessages);
+        channelFilter.addEventListener('change', filterAndSearchMessages);
         searchInput.addEventListener('input', filterAndSearchMessages);
 
         // Inicializar a renderização das mensagens
@@ -413,34 +523,146 @@ const getStatusClass = (status) => {
         const userMessageInput = document.getElementById('user-message-input');
         const simulatorResults = document.getElementById('simulator-results');
         const aiResponseOutput = document.getElementById('ai-response-output');
+        const aiCategoryOutput = document.getElementById('ai-category-output');
+        const aiStatusOutput = document.getElementById('ai-status-output');
+        const aiSentimentOutput = document.getElementById('ai-sentiment-output');
+        const addTologButton = document.getElementById('add-to-log-button');
+
+        // Placeholder para a mensagem simulada para adicionar ao log
+        let simulatedMessage = null;
 
         simulatorForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const userMessage = userMessageInput.value;
-            let aiResponse = "Desculpe, não entendi a sua pergunta. Poderia reformular?";
 
-            // Lógica de simulação simples baseada em palavras-chave
-            if (userMessage.toLowerCase().includes('pedido') || userMessage.toLowerCase().includes('rastreio')) {
+            // Lógica de simulação mais avançada (ainda mocada)
+            let simulatedAI = simulateAIResponse(userMessage);
+
+            aiResponseOutput.textContent = simulatedAI.aiResponse;
+            aiCategoryOutput.textContent = simulatedAI.category;
+            aiStatusOutput.innerHTML = `<span class="status-badge ${getStatusClass(simulatedAI.status)}">${simulatedAI.status}</span>`;
+            aiSentimentOutput.innerHTML = `<span class="sentiment-badge ${getSentimentClass(simulatedAI.sentiment)}">${simulatedAI.sentiment}</span>`;
+
+            simulatorResults.classList.add('active');
+            addTologButton.style.display = 'inline-flex'; // Mostrar botão de adicionar ao log
+            
+            // Armazena a mensagem simulada
+            simulatedMessage = {
+                id: 'msg-' + (allMessages.length + 1).toString().padStart(3, '0'),
+                user: '@usuario_simulado',
+                message: userMessage,
+                aiResponse: simulatedAI.aiResponse,
+                status: simulatedAI.status,
+                timestamp: new Date().toISOString(),
+                category: simulatedAI.category,
+                sentiment: simulatedAI.sentiment,
+                priority: simulatedAI.priority,
+                channel: 'DM'
+            };
+        });
+
+        addTologButton.addEventListener('click', () => {
+            if (simulatedMessage) {
+                allMessages.unshift(simulatedMessage); // Adiciona ao início para ser visível
+                filterAndSearchMessages(); // Re-renderiza a lista
+                alert('Mensagem simulada adicionada ao log!');
+                simulatedMessage = null;
+                addTologButton.style.display = 'none';
+                userMessageInput.value = ''; // Limpa o input
+                simulatorResults.classList.remove('active'); // Esconde o resultado
+            }
+        });
+
+        function simulateAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            let aiResponse, category, status, sentiment, priority;
+
+            if (lowerMessage.includes('pedido') || lowerMessage.includes('rastreio')) {
                 aiResponse = "Para verificar o status do seu pedido, por favor, informe o número do pedido. Se já tiver o código de rastreio, pode inseri-lo para acompanhamento.";
-            } else if (userMessage.toLowerCase().includes('preço') || userMessage.toLowerCase().includes('valor') || userMessage.toLowerCase().includes('comprar')) {
+                category = 'Suporte';
+                status = 'Resolvido pela IA';
+                sentiment = lowerMessage.includes('urgente') ? 'Negativo' : 'Neutro';
+                priority = lowerMessage.includes('urgente') ? 'Alta' : 'Média';
+            } else if (lowerMessage.includes('preço') || lowerMessage.includes('valor') || lowerMessage.includes('comprar')) {
                 aiResponse = "Para informações sobre preços e como comprar, visite nossa loja online em www.exemplo.com/loja ou nos diga qual produto você se interessa.";
-            } else if (userMessage.toLowerCase().includes('suporte') || userMessage.toLowerCase().includes('problema') || userMessage.toLowerCase().includes('ajuda')) {
+                category = 'Vendas';
+                status = 'Resolvido pela IA';
+                sentiment = 'Positivo';
+                priority = 'Média';
+            } else if (lowerMessage.includes('suporte') || lowerMessage.includes('problema') || lowerMessage.includes('ajuda') || lowerMessage.includes('não funciona')) {
                 aiResponse = "Entendo que você precisa de suporte. Por favor, descreva seu problema com mais detalhes e farei o possível para ajudar ou encaminhar para a equipe correta.";
-            } else if (userMessage.toLowerCase().includes('horário') || userMessage.toLowerCase().includes('funcionamento')) {
+                category = 'Suporte';
+                status = 'Pendente Atendimento';
+                sentiment = 'Negativo';
+                priority = 'Alta';
+            } else if (lowerMessage.includes('horário') || lowerMessage.includes('funcionamento')) {
                 aiResponse = "Nosso atendimento funciona de segunda a sexta, das 9h às 18h. Para questões urgentes fora desse período, consulte nossa FAQ.";
-            } else if (userMessage.toLowerCase().includes('olá') || userMessage.toLowerCase().includes('oi') || userMessage.toLowerCase().includes('bom dia')) {
-                aiResponse = "Olá! Como posso te ajudar hoje?";
-            } else if (userMessage.toLowerCase().includes('obrigado') || userMessage.toLowerCase().includes('grato')) {
-                aiResponse = "De nada! Fico feliz em ajudar. Se precisar de algo mais, é só chamar.";
-            } else if (userMessage.toLowerCase().includes('parceria')) {
+                category = 'Geral';
+                status = 'Resolvido pela IA';
+                sentiment = 'Neutro';
+                priority = 'Baixa';
+            } else if (lowerMessage.includes('parceria') || lowerMessage.includes('negócios')) {
                 aiResponse = "Interessante! Para propostas de parceria, por favor, envie um e-mail com sua ideia para parcerias@exemplo.com. Nosso time entrará em contato.";
-            } else if (userMessage.toLowerCase().includes('conta bloqueada') || userMessage.toLowerCase().includes('acesso')) {
+                category = 'Marketing';
+                status = 'Pendente Atendimento';
+                sentiment = 'Positivo';
+                priority = 'Alta';
+            } else if (lowerMessage.includes('conta bloqueada') || lowerMessage.includes('acesso negado')) {
                 aiResponse = "Lamentamos o inconveniente! Por motivos de segurança, não podemos resolver problemas de conta por aqui. Por favor, acesse a página de suporte em nosso site para mais orientações ou aguarde o contato de um especialista.";
+                category = 'Suporte';
+                status = 'Pendente Atendimento';
+                sentiment = 'Muito Negativo';
+                priority = 'Alta';
+            } else if (lowerMessage.includes('elogio') || lowerMessage.includes('ótimo') || lowerMessage.includes('incrível') || lowerMessage.includes('parabéns')) {
+                aiResponse = "Que ótimo! Ficamos muito felizes em saber que você gostou! Agradecemos o seu feedback positivo!";
+                category = 'Engajamento';
+                status = 'Resolvido pela IA';
+                sentiment = 'Muito Positivo';
+                priority = 'Baixa';
+            } else if (lowerMessage.includes('pagamento') || lowerMessage.includes('débito') || lowerMessage.includes('fatura')) {
+                aiResponse = "Para questões de pagamento, por favor, envie os detalhes do seu caso para financeiro@exemplo.com. Nossa equipe de finanças irá auxiliá-lo.";
+                category = 'Financeiro';
+                status = 'Em Análise';
+                sentiment = lowerMessage.includes('problema') ? 'Negativo' : 'Neutro';
+                priority = 'Alta';
+            } else if (lowerMessage.includes('olá') || lowerMessage.includes('oi') || lowerMessage.includes('bom dia') || lowerMessage.includes('boa tarde')) {
+                aiResponse = "Olá! Como posso te ajudar hoje?";
+                category = 'Geral';
+                status = 'Resolvido pela IA';
+                sentiment = 'Neutro';
+                priority = 'Baixa';
+            } else if (lowerMessage.includes('obrigado') || lowerMessage.includes('grato') || lowerMessage.includes('agradeço')) {
+                aiResponse = "De nada! Fico feliz em ajudar. Se precisar de algo mais, é só chamar.";
+                category = 'Geral';
+                status = 'Resolvido pela IA';
+                sentiment = 'Positivo';
+                priority = 'Baixa';
+            } else {
+                aiResponse = "Desculpe, não entendi a sua pergunta. Poderia reformular? Se for uma questão complexa, podemos encaminhar para um atendimento humano.";
+                category = 'Geral';
+                status = 'Feedback Necessário';
+                sentiment = 'Neutro';
+                priority = 'Média';
             }
 
-            aiResponseOutput.textContent = aiResponse;
-            simulatorResults.classList.add('active');
-            userMessageInput.value = ''; // Limpa o input após a simulação
+            return { aiResponse, category, status, sentiment, priority };
+        }
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navMenu = document.querySelector('header nav');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuToggle.querySelector('iconify-icon').setAttribute('icon', navMenu.classList.contains('active') ? 'mdi:close' : 'mdi:menu');
+        });
+
+        // Fechar menu ao clicar em um link
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuToggle.querySelector('iconify-icon').setAttribute('icon', 'mdi:menu');
+            });
         });
     </script>
 </body>
