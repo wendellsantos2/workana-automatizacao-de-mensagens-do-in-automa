@@ -1,47 +1,425 @@
+/* src/styles/global.css */
+
+/* Reset Básico e Variáveis */
 :root {
-  color-scheme: dark;
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
+    --primary-color: #6a40f8; /* Roxo vibrante */
+    --primary-color-dark: #5a34e0;
+    --secondary-color: #00bcd4; /* Azul ciano */
+    --text-color: #333;
+    --text-color-light: #666;
+    --bg-color: #f4f6f9; /* Cinza claro de fundo */
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --shadow-light: 0 4px 8px rgba(0, 0, 0, 0.05);
+    --font-family: 'Inter', sans-serif; /* Usando Inter como exemplo ou fallback */
+
+    /* Cores para Status */
+    --status-success: #28a745; /* Verde */
+    --status-pending: #ffc107; /* Amarelo */
+    --status-warning: #fd7e14; /* Laranja */
+    --status-info: #17a2b8; /* Azul claro */
+    --status-danger: #dc3545; /* Vermelho */
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
+
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 0.8em;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+h1 { font-size: 2.2em; }
+h2 { font-size: 1.8em; }
+h3 { font-size: 1.4em; }
+
+p {
+    margin-bottom: 1em;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Layout Principal */
 .container {
-  max-width: 720px;
-  width: 100%;
-  background: var(--card);
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
 }
-.badge {
-  display: inline-block;
-  background: rgba(56, 189, 248, 0.15);
-  color: var(--accent);
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  margin-bottom: 1rem;
+
+/* Header */
+header {
+    background-color: var(--card-bg);
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-h1 { font-size: 1.75rem; margin-bottom: 1rem; }
-.description { color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
-button {
-  background: var(--accent);
-  color: #0f172a;
-  border: none;
-  padding: 0.75rem 1.25rem;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
+
+header .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
 }
-.status { margin-top: 1rem; color: #4ade80; font-size: 0.95rem; }
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+header nav a {
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+header nav a:hover {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* Main Content */
+main {
+    flex-grow: 1;
+    padding: 2rem 0;
+}
+
+section {
+    margin-bottom: 3rem;
+}
+
+/* Cards de Métricas (KPIs) */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.metric-card {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.metric-card h3 {
+    font-size: 1.1em;
+    color: var(--text-color-light);
+    margin-bottom: 0.5em;
+}
+
+.metric-card .value {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.metric-card .description {
+    font-size: 0.9em;
+    color: var(--text-color-light);
+    margin-top: 0.5em;
+}
+
+/* Seção de Mensagens Recentes */
+.messages-section {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+}
+
+.messages-header {
+    display: flex;
+    flex-wrap: wrap; /* Permite que os itens quebrem linha */
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.messages-header h2 {
+    margin: 0;
+    flex-grow: 1; /* Permite que o título ocupe espaço disponível */
+}
+
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.filter-controls label {
+    font-weight: 500;
+    color: var(--text-color-light);
+    display: block;
+    margin-bottom: 0.3em;
+}
+
+.filter-controls select,
+.filter-controls input[type="search"] {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1em;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    transition: border-color 0.2s ease;
+}
+
+.filter-controls select:focus,
+.filter-controls input[type="search"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: var(--card-bg);
+}
+
+/* Tabela de Mensagens */
+.messages-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+
+.messages-table thead th {
+    background-color: var(--bg-color);
+    text-align: left;
+    padding: 0.8rem 1rem;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--text-color-light);
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.messages-table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+    font-size: 0.95em;
+}
+
+.messages-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.messages-table tbody tr:hover {
+    background-color: var(--bg-color);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.4em 0.8em;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: white;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.status-badge.ai-resolved { background-color: var(--status-success); }
+.status-badge.pending-human { background-color: var(--status-warning); }
+.status-badge.in-analysis { background-color: var(--status-info); }
+.status-badge.feedback-needed { background-color: var(--status-pending); }
+.status-badge.simulated { background-color: var(--primary-color); }
+
+
+/* Cards de Mensagens (para mobile) */
+.messages-cards {
+    display: none; /* Escondido por padrão, mostrado em mobile */
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.message-card-item {
+    background-color: var(--bg-color);
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+}
+
+.message-card-item strong {
+    color: var(--primary-color);
+}
+
+.message-card-item p {
+    margin-bottom: 0.5em;
+    font-size: 0.9em;
+}
+.message-card-item .message-content {
+    color: var(--text-color-light);
+    margin-bottom: 1em;
+}
+
+/* Simulador IA */
+.ai-simulator {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+}
+
+.ai-simulator h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color-dark);
+}
+
+.simulator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.simulator-form textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: var(--font-family);
+    font-size: 1em;
+    min-height: 100px;
+    resize: vertical;
+    background-color: var(--bg-color);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.simulator-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: var(--card-bg);
+}
+
+.simulator-form button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.simulator-form button:hover {
+    background-color: var(--primary-color-dark);
+    transform: translateY(-2px);
+}
+
+.simulator-results {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    border: 1px dashed var(--primary-color);
+    display: none; /* Hidden by default */
+}
+
+.simulator-results.active {
+    display: block;
+}
+
+.simulator-results h3 {
+    font-size: 1.2em;
+    color: var(--primary-color);
+    margin-bottom: 0.8em;
+}
+
+.simulator-results p {
+    font-size: 1em;
+    line-height: 1.8;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr; /* Uma coluna em telas menores */
+    }
+
+    .messages-table {
+        display: none; /* Esconde a tabela em mobile */
+    }
+
+    .messages-cards {
+        display: flex; /* Mostra os cards em mobile */
+    }
+
+    .messages-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .filter-controls {
+        width: 100%;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .filter-controls div {
+        width: 100%;
+    }
+
+    .filter-controls select,
+    .filter-controls input[type="search"] {
+        width: 100%;
+    }
+
+    .ai-simulator {
+        padding: 1.5rem;
+    }
+
+    .simulator-form button {
+        width: 100%;
+    }
+}

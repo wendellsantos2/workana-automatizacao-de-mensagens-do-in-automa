@@ -1,11 +1,13 @@
 {
-  "name": "workana-automatizacao-de-mensagens-do-in-automa",
+  "name": "instagram-ai-automation-dashboard",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "astro": "astro"
   },
   "dependencies": {
     "astro": "^5.0.0"
